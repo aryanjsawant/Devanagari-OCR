@@ -1,11 +1,12 @@
-# Python Virtual Environments (2+ GB total; contains ~945 MB TensorFlow DLLs)
+# Python Virtual Environments (recreatable via requirements.txt)
 venv/
 env/
 .env
 IIIT-HW-Hindi_v1/venv/
 
-# Raw, Processed & Archived Image Datasets (too large / too many files for Git)
-datasets/
+# Datasets exceeding GitHub 100 MB per-file or ~1 GB repo limits (publicly downloadable; see README)
+datasets/archives/Page_Level_Hindi_Training_Set.zip
+datasets/archives/Page_Level_Hindi_Test_Set.zip
 IIIT-HW-Hindi_v1/HindiSeg/
 
 # Python & Jupyter Artifacts

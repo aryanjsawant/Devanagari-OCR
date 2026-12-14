@@ -84,8 +84,25 @@ Trained for **20 epochs** with **Adam** (`categorical_crossentropy`, learning-ra
 │       ├── PID1077.pptx               # CVIP 2026 Oral Presentation slides (12 slides)
 │       └── PID1077.pdf                # Final PDF export for CVIP 2026 submission
 │
-└── datasets/                          # Local datasets & archives (excluded from Git via .gitignore)
+└── datasets/                          # Curated & processed datasets (archives >100 MB ignored; see below)
 ```
+
+---
+
+## Missing / Large Datasets (Download Links)
+
+Files exceeding GitHub's **100 MB single-file limit** or **1 GB recommended repository ceiling** are excluded via `.gitignore` and can be re-downloaded directly from their official sources:
+
+| Excluded Local Path | Size | Reason Excluded | Where to Download |
+| :--- | :---: | :--- | :--- |
+| `datasets/archives/Page_Level_Hindi_Training_Set.zip` | 2.68 GB | > 100 MB file limit | IIIT Hyderabad CVIT Page-Level / Indic HTR Datasets: https://cvit.iiit.ac.in/research/projects/cvit-projects/iiit-indic-hw-words & https://ilocr.iiit.ac.in/dataset/ |
+| `datasets/archives/Page_Level_Hindi_Test_Set.zip` | 656 MB | > 100 MB file limit | IIIT Hyderabad CVIT Page-Level / Indic HTR Datasets: https://cvit.iiit.ac.in/research/projects/cvit-projects/iiit-indic-hw-words & https://ilocr.iiit.ac.in/dataset/ |
+| `IIIT-HW-Hindi_v1/HindiSeg/` | 1.81 GB (97,933 files) | Exceeds ~1 GB repo target | IIIT-HW-Hindi Word Dataset — Official CVIT Page: https://cvit.iiit.ac.in/research/projects/cvit-projects/iiit-indic-hw-words · Hugging Face Mirror: https://huggingface.co/datasets/c3rl/IIIT-INDIC-HW-WORDS-Hindi · Kaggle Mirror: https://www.kaggle.com/datasets/himanshokumarrajak/iit-indic-hw-words-dataset |
+
+**Base Public Sources Used in the Paper (for reference):**
+- **Devanagari Handwritten Character Dataset (UCI DHCD):** https://archive.ics.uci.edu/dataset/389/devanagari+handwritten+character+dataset (DOI: `10.24432/C5XS53`)
+- **Marathi Handwritten Character Dataset (`MHCD_GIETV1`):** https://data.mendeley.com/datasets/bxswfmx28z/1 (DOI: `10.17632/bxswfmx28z.1`)
+- **MNIST Handwritten Digit Database** (for *Kano* `ा` vertical stroke samples): `tf.keras.datasets.mnist` / http://yann.lecun.com/exdb/mnist
 
 ---
 
@@ -117,7 +134,7 @@ This repository preserves the iterative research progression leading to the fina
    ```bash
    pip install -r requirements.txt
    ```
-3. Note: Raw datasets (`datasets/` and `IIIT-HW-Hindi_v1/HindiSeg/`) are excluded from Git tracking via `.gitignore` due to GitHub file-size limits. Obtain UCI DHCD, MHCD (`MHCD_GIETV1`), or IIIT-HW-Hindi independently if retraining from scratch.
+3. Note: Datasets exceeding GitHub limits (`Page_Level_Hindi_*.zip` and `IIIT-HW-Hindi_v1/HindiSeg/`) are excluded via `.gitignore`; see the download links above to restore them locally.
 
 ---
 
