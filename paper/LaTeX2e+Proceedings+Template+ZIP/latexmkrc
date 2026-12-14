@@ -1,0 +1,4 @@
+# latexmk configuration for CVIP 2026 Camera-Ready Submission (Paper ID: 1077)
+# Automatically instructs automated build servers (Overleaf, arXiv, Springer) to compile with XeLaTeX.
+$pdf_mode = 5; # 5 = xelatex
+$xelatex = 'xelatex -synctex=1 -interaction=nonstopmode %O %S';

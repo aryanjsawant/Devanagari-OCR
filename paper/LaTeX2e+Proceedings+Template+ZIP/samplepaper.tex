@@ -1,0 +1,660 @@
+% !TeX program = xelatex
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+% Camera-ready manuscript: Segmentation-based Handwritten Devanagari OCR
+% LLNCS macro package for Springer Computer Science proceedings
+% Version 2.25 of 2026/09/03
+%
+\documentclass[runningheads]{llncs}
+%
+\usepackage{fontspec}
+\usepackage[main=english,bidi=default]{babel}
+\babelprovide[import]{hindi}
+\newfontfamily\devanagarifont{Noto Sans Devanagari}[Script=Devanagari]
+\newcommand{\dn}[1]{{\devanagarifont #1}}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+\title{Segmentation-based Handwritten Devanagari Optical Character Recognition}
+%
+\titlerunning{Segmentation-based Handwritten Devanagari OCR}
+%
+\author{Aryan Sawant\inst{1}\thanks{Corresponding author.} \and
+Jeet Tandel\inst{1} \and
+Devang Vala\inst{1} \and
+Utkarsh Pandey\inst{1} \and
+Tanmoy Hazra\inst{1} \and
+Rahul Dixit\inst{1}}
+%
+\authorrunning{A. Sawant et al.}
+%
+\institute{Department of Artificial Intelligence,
+SV National Institute of Technology, Surat, India\\
+\email{\{u23ai042,u23ai045,u23ai044,u23ai040\}@coed.svnit.ac.in}\\
+\email{\{tanmoyhazra,rahuldixit\}@aid.svnit.ac.in}}
+%
+\maketitle
+%
+\begin{abstract}
+We introduce a segmentation-driven Optical Character Recognition (OCR) framework
+specifically tailored for handwritten Devanagari sentence recognition.
+The proposed system modularizes the complex recognition process into a series
+of discrete stages. These stages include initial word segmentation at the
+sentence level, followed by adaptive detection and removal of the
+\textit{shirorekha} (the headline). Subsequently, characters and \textit{matras}
+(vowel signs) are extracted from dynamic spatial zones. The extracted units are
+then passed to two separate Convolutional Neural Network (CNN) models for
+prediction: one trained at the character level for consonants and vowels on
+$32\times32$ binary inputs, and another at the \textit{matra}-level on $64\times64$
+inputs to recognize variations above the \textit{shirorekha}. The final
+recognition is achieved by an alignment algorithm that combines the prediction
+strengths of the character and \textit{matra} models in a spatially-aware manner
+to generate complete words and sentences. The character CNN model, trained on
+82,616 examples across 42 classes, achieved a test accuracy of 98.57\% (F1: 0.99)
+on 8,266 test samples, and 97.11\% (F1: 0.97) on the Barakhadi vowels evaluation
+split (866 test samples). The \textit{matra} CNN model, trained on 2,999 samples
+distributed across three upper-\textit{matra} classes, attained a test accuracy
+of 98.23\% (F1: 0.98) on 451 test samples. When trained exclusively on the
+Devanagari Handwritten Character Dataset (DHCD), our character model achieved an
+accuracy of 98.80\% across 46 classes, surpassing the benchmark accuracy of 98.47\%
+reported by Acharya and Gyawali in their original work~\cite{ref10}.
+This modular, segmentation-based pipeline demonstrates high accuracy, enhanced
+robustness for varying handwriting styles, and excellent scalability for
+sentence-level handwritten Devanagari OCR tasks.
+
+\keywords{Optical Character Recognition (OCR) \and Handwritten Character
+Recognition (HCR) \and Marathi \and Devanagari \and Sentence Recognition \and
+Convolutional Neural Network (CNN) \and Image Segmentation \and Shirorekha
+\and Matras \and Barakhadi}
+\end{abstract}
+%
+%
+\section{Introduction}
+
+Optical Character Recognition (OCR) has evolved into a mature research area for
+English scripts, yet it continues to pose significant challenges for Indic scripts
+such as Devanagari. The structural complexity of Devanagari---characterized by
+compound consonants, diacritical marks (\textit{matras}), and the connecting
+\textit{shirorekha}---makes traditional OCR methods less effective. These features
+lead to overlapping zones and variable character heights which complicate standard
+segmentation.
+
+While deep learning-based systems have achieved success in English, applying them
+directly to handwritten Devanagari often yields suboptimal results due to high
+intra-class variation.
+
+To address these challenges, we present a segmentation-driven end-to-end OCR
+framework. Our key contributions are:
+\begin{itemize}
+  \item A script-aware preprocessing pipeline utilizing \textit{Shirorekha}-based
+        segmentation for word and \textit{matra} isolation.
+  \item A dual-CNN architecture that independently classifies base characters and
+        upper-zone \textit{matras} to resolve ambiguity.
+  \item Creation of task-oriented datasets for \textit{Barakhadi} and isolated
+        upper \textit{matras}.
+  \item A rule-based reconstruction algorithm combining geometric alignment and
+        Unicode normalization for meaningful sentence translation.
+\end{itemize}
+
+The remainder of this paper is organized as follows: Section~\ref{sec:related}
+compares existing approaches. Section~\ref{sec:methodology} details our proposed
+architecture, followed by Datasets, Results, and Conclusions.
+
+
+\section{Related Work}
+\label{sec:related}
+
+Handwritten Devanagari OCR research has primarily focused on isolated character
+recognition or specific segmentation challenges. While deep learning has become
+the standard, few approaches address the complete pipeline from sentence image to
+text. Table~\ref{tab:related} summarizes the landscape of recent methodologies,
+highlighting the gap in sentence-level recognition that our proposed framework
+addresses.
+
+Most recent advances rely on Convolutional Neural Networks
+(CNNs)~\cite{ref1,ref2,ref6} for character classification. While architectures
+like DevNet have set benchmarks for isolated glyphs, they struggle with the
+``touching character'' problem inherent in cursive Devanagari. Hybrid
+approaches~\cite{ref7} have attempted to combine segmentation with recognition,
+yet a robust solution for full sentence reconstruction remains an open challenge.
+Our work bridges this gap by explicitly decoupling the \textit{shirorekha} removal
+and \textit{matra} extraction stages.
+
+\begin{table}[t]
+\caption{Comparison of Related Works in Devanagari OCR.}
+\label{tab:related}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.3cm}p{2.4cm}p{3.4cm}p{2.9cm}}
+\hline
+\textbf{Reference} & \textbf{Methodology} & \textbf{Key Contribution} & \textbf{Limitation}\\
+\hline
+Guha et al.~\cite{ref1,ref2} & Deep CNN (DevNet) & High accuracy on isolated handwritten characters & Lacks word/sentence level context \\
+\hline
+Moudgil et al.~\cite{ref3} & Capsule Networks & Captures spatial hierarchies in characters & High computational cost; limited to single characters \\
+\hline
+Bhandare et al.~\cite{ref4} & Morphological Operations & Segmentation of compound and touching characters & Fails with complex overlapping strokes \\
+\hline
+Jangid et al.~\cite{ref5} & Projection Profiles & Line and word segmentation heuristics & Sensitive to skew and irregular handwriting \\
+\hline
+\textbf{Proposed Work} & \textbf{Dual-CNN + Segmentation} & \textbf{End-to-End handwritten sentence recognition} & \textbf{Requires rule-based alignment} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+This work proposes a segmentation-based approach for end-to-end recognition of
+handwritten Devanagari sentences. The system processes a scanned sentence image
+and reconstructs the final textual output through multiple sequential
+stages---preprocessing, safe cropping, word segmentation, shirorekha removal,
+matra and character extraction, and classification using two independent
+convolutional models. This is properly shown in the model Flowchart
+Fig.~\ref{fig:flowchart} and the image processing, segmentation and extraction
+pipeline Fig.~\ref{fig:pipeline}.
+
+\subsection{Overview of the Pipeline}
+
+The system is motivated by a segment-based and well-defined framework for
+handwritten Devnagari sentence recognition. The first step is image
+preprocessing/enhancement, which increases the visibility and contrast of strokes
+on the page, followed by a safe cropping to remove non-text regions outside of
+text area, yet keeping upper/lower modifiers. The segmented words are extracted
+by a linguistic post-processing step that assembles the full sentence retaining
+linguistic structure and reading order of handwritten Devanagari text.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/flowchart.png}
+\Description{FlowChart of the OCR pipeline showing sequential stages from
+  input image to final recognized sentence.}
+\caption{FlowChart of the pipeline.}
+\label{fig:flowchart}
+\end{figure}
+
+\subsection{Sentence Preprocessing and Safe Cropping}
+
+\textbf{Preprocessing Step:} The goal of the preprocessing stage is to standardize
+the handwritten image as shown in Fig.~\ref{fig:raw} so that it almost resembles
+the dataset features. Cropping-based segmentation strategies have been shown to
+improve handwritten character recognition performance~\cite{ref8}. The raw scanned
+sentence's brightness and contrast are first adjusted using a linear intensity
+transformation method, and a grayscale conversion is performed. Otsu's
+binarization and morphological dilation are then used to highlight handwritten
+strokes. The shadows are saturated in fainter strokes, the characters are
+connected, and the quality of the separation stage is enhanced.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/raw.jpg}
+\Description{Raw handwritten Devanagari sentence image before preprocessing.}
+\caption{Raw image before preprocessing.}
+\label{fig:raw}
+\end{figure}
+
+Despite the enhancement, the image may include extraneous blank areas or uneven
+boundaries. Morphological closing closes small gaps between strokes and fills
+discontinuities to help identify the most significant text area. Contours are
+counted in the binary image to distinguish the region including all textual
+elements. Bounding rectangle cuts across the contours, and a little padding space
+is inserted on all sides to ensure that the upper modifiers such as matras are not
+cut. The cropped image visualizes only the necessary handwritten content leading
+to a standardized and neat input for the word segmentation stage.
+
+\textbf{Word Segmentation:} Following the preprocessing goals of accurate
+segmentation, Shirorekha (headline) is detected and eliminated from each
+individual word.
+
+Of these, matras are taken from the area above the Shirorekha and character parts
+extracted from below this. Two CNNs are used for matra classification and consonant
+plus vowel identification separately. The final outputs are spatially aligned with
+centroid-based mapping which maps the matras to their corresponding characters.
+
+And with the use of adaptive thresholding method, the grayscale image is binarized
+to manage the uneven lighting conditions. By applying the rectangular morphological
+dilation, the nearby strokes are connected, ensuring the characters in a word are
+connected together. A boundary box is drawn around the connected word regions
+while also removing the smaller nested boxes. Further if the upper modifier/matras
+also get a separate bounding box, the matra boxes are then merged with the word
+bounding box. Clean, non-overlapping word segments are the result, suitable for
+shirorekha removal and further character extraction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/word_segment.png}
+\Description{Word segmentation with thicker strokes showing three segmented words.}
+\caption{Segmenting words from sentence.}
+\label{fig:wordseg}
+\end{figure}
+
+The Shirorekha region is detected using a horizontal projection profile over
+the top 70\% of the image. A dense band with contiguous high pixel density is
+identified, and the $y$-axis coordinate is stored for subsequent matra and
+character segmentation. Equation~(\ref{eq:shirorekha}) defines the set $S$ of
+candidate Shirorekha rows:
+\begin{equation}
+  S = \left\{ r \;\middle|\; \sum_{c=0}^{W-1} B(r,c) > 0.5
+  \max_{0 \le r' < 0.7H} \sum_{c=0}^{W-1} B(r',c) \right\}
+\label{eq:shirorekha}
+\end{equation}
+
+\subsection{Shirorekha Removal}
+
+The Shirorekha, a salient horizontal line which connects consecutive character
+structures during writing, hinders precise segmentation and feature extraction.
+To address this, each word image is first binarized and a horizontal projection
+profile is computed over the top 70\% of the image to suppress the presence of
+noise. The band with the highest pixel density is retained as the Shirorekha and
+its $y$-axis coordinate is stored for future matra and character segmentation. A
+controlled removal of this region is enforced along with a small margin above it
+to completely subdue the presence of residual noise or irregular strokes.
+Importantly, the logic ensures removal of only the topmost section of the highest
+band, which eliminates the possibility of inadvertent removal of valid lower
+horizontal components of the characters. This leads to a clean image with its
+structure virtually preserved, allowing precise isolation of the matras and
+post-matra character segmentation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/removed_shirorekha.png}
+\Description{Words with shirorekha removed showing a top offset.}
+\caption{Shirorekha removed from words with a top offset.}
+\label{fig:shirorekha}
+\end{figure}
+
+\subsection{Matra Extraction}
+
+After removing the Shirorekha, our next step is to isolate \textit{matras} which
+mostly reside above the Shirorekha. We start by binarizing each word image using
+Otsu's adaptive thresholding to boost the contrast. Next, we define the region of
+interest above the detected Shirorekha, to account for the variations in writing
+styles.
+
+Within this region, various morphological closing and dilation operations are
+applied to strengthen the connection of the matra components while eliminating
+spurious noise artifacts. After that, we proceed with finding the external contours
+and calculate the bounding boxes around the potential matra candidates. The
+algorithm employs adaptive filtering to filter out components that are either too
+small or completely reside within the Shirorekha band. We further refine the
+merge of closely spaced boxes, effectively capturing matras such as \textbf{ai}
+which might be predicted as two \textbf{ae}.
+
+Finally, small padding is applied around all the bounding boxes to preserve the
+contextual boundaries and produce clean matra candidates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.4\textwidth]{figures/extracted_matra1.png}
+\Description{Extraction of matras from segmented words showing matra detection
+  regions.}
+\caption{Extraction of matras from segmented words.}
+\label{fig:matraext}
+\end{figure}
+
+\subsection{Character Segmentation}
+
+The character segmentation stage decouples individual characters appearing under
+the Shirorekha for proper separation to allow recognition. The initial step is
+binarizing the word image through Otsu's thresholding. The approximate position
+of the Shirorekha is identified, and a mask is applied below this horizontal line
+to keep only the character region while eliminating the upper modifiers and matras.
+
+Contours are detected within this masked area to locate distinct character regions.
+Each segmented character is extracted and stored in left-to-right order, forming
+the basis for individual character recognition in later stages.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/char1_ext.png}
+\Description{Character segmentation below Shirorekha showing individual
+  characters extracted.}
+\caption{Character segmentation from Shirorekha-removed words.}
+\label{fig:charext}
+\end{figure}
+
+\subsection{CNN Architectures}
+
+Two independent CNN models are employed: a \textit{Character CNN} for base
+consonants and vowels (42 classes, $32\times32$ input), and a \textit{Matra CNN}
+for upper-zone diacritics (3 classes, $64\times64$ input).
+Tables~\ref{tab:charcnn} and~\ref{tab:matracnn} summarize the architectures.
+
+\begin{table}[t]
+\caption{Character CNN Model Summary (Input: $32\times32\times1$).}
+\label{tab:charcnn}
+\centering
+\begin{tabular}{lrr}
+\hline
+\textbf{Layer (Type)} & \textbf{Output Shape} & \textbf{Param \#}\\
+\hline
+Conv2D ($3\times3$, ReLU)    & (30, 30, 64) &  640     \\
+MaxPooling2D ($2\times2$)    & (15, 15, 64) &  0       \\
+Conv2D ($3\times3$, ReLU)    & (13, 13, 64) &  36,928  \\
+MaxPooling2D ($2\times2$)    & (6, 6, 64)   &  0       \\
+Flatten                      & (2304)       &  0       \\
+Dropout (0.5)                & (2304)       &  0       \\
+Dense (ReLU)                 & (256)        &  590,080 \\
+Dropout (0.3)                & (256)        &  0       \\
+Dense (Softmax)              & (42)         &  10,794  \\
+\hline
+\textbf{Total Trainable Params} & & \textbf{638,442} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Matra CNN Model Summary (Input: $64\times64\times1$).}
+\label{tab:matracnn}
+\centering
+\begin{tabular}{lrr}
+\hline
+\textbf{Layer (Type)} & \textbf{Output Shape} & \textbf{Param \#}\\
+\hline
+Conv2D ($3\times3$, ReLU)    & (62, 62, 32) &  320       \\
+MaxPooling2D ($2\times2$)    & (31, 31, 32) &  0         \\
+Conv2D ($3\times3$, ReLU)    & (29, 29, 64) &  18,496    \\
+MaxPooling2D ($2\times2$)    & (14, 14, 64) &  0         \\
+Flatten                      & (12544)      &  0         \\
+Dropout (0.5)                & (12544)      &  0         \\
+Dense (ReLU)                 & (256)        &  3,211,520 \\
+Dropout (0.3)                & (256)        &  0         \\
+Dense (Softmax)              & (3)          &  771       \\
+\hline
+\textbf{Total Trainable Params} & & \textbf{3,231,107} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Classification and Reconstruction}
+
+In the final step, all the segmented components are classified and combined to
+yield the entire handwritten Devanagari sentence. The extracted regions are
+preprocessed by converting them to grayscale, inverting their intensity, resizing
+them to their respective input dimensions, and normalizing to the $[0,1]$ range
+to match the training distribution. Character segments extracted from below the
+Shirorekha are classified using the Character CNN. Because the `aa' matra is
+visually ambiguous and frequently confused with a consonant, a simple geometric
+override based on relative size and position is used to identify and label this
+matra before neural inference is performed. All other segments are classified by
+the neural model.
+
+Matras classified by the Matra CNN are then associated with their corresponding
+base characters using a centroid-based spatial alignment algorithm. Each matra is
+aligned to the nearest character by comparing their horizontal bounding boxes, and
+failing that, to the closest previous consonant for right matras. However,
+self-vowels are not taken into account for matra placement, which may lead to
+improper composition. Lastly, Unicode normalization is applied to resolve the
+composition of vowels (\dn{े} + \dn{ा} $\rightarrow$ \dn{ो} and \dn{ै} + \dn{ा} $\rightarrow$ \dn{ौ}
+are examples of such rules for correcting Devanagari character composition),
+producing the final reconstructed sentence illustrated in Fig.~\ref{fig:finalrecon}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.35\textwidth]{figures/final_reconstruction.png}
+\Description{Final reconstructed Devanagari sentence after character and matra
+  combination.}
+\caption{Final sentence after characters and matras reconstruction.}
+\label{fig:finalrecon}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=1\textwidth]{figures/segmentation_flowchart.png}
+\Description{Complete input image processing and segmentation flow showing all
+  stages from raw input to final recognized sentence.}
+\caption{Complete Input Image Processing and Segmentation Flow.}
+\label{fig:pipeline}
+\end{figure}
+
+
+\section{Dataset}
+\label{sec:dataset}
+
+The proposed system's modular design relies on two separate CNN models. This
+required the construction of two distinct datasets: a primary Base Character
+Dataset for consonants and vowels, and a secondary Upper Matra Dataset for
+diacritics found above the shirorekha.
+
+A single public dataset containing all 42 target classes was not available.
+Therefore, a composite dataset was assembled from multiple sources.
+
+\subsection{Base Character Dataset}
+
+The 42-class character recognition model was trained on 36 consonants
+(\dn{क} to \dn{ह}) and five base vowels (\dn{अ}, \dn{इ}, \dn{उ}, \dn{ऊ}, \dn{ए})
+sourced from the UCI Machine Learning Repository~\cite{ref9} and the
+MHCD dataset~\cite{ref12}, respectively. In addition, the 
+\textit{Kano} matra (`\dn{ा}', \textit{aa} modifier, representing a vertical stroke) was 
+incorporated as the 42nd class, utilizing vertical stroke samples hand-picked
+manually from the MNIST handwritten digit dataset~\cite{ref11} (numeral `1').
+
+These character images were resized to $32\times32$ pixels (Fig.~\ref{fig:chartransform}, left). Noisy or poorly
+segmented images were removed manually, and clean samples were augmented. The total Base
+Character Dataset contains 82,616 samples across 42 classes. This was split into
+training (66,091), validation (8,259), and a test set of 8,266 samples (10\%) for
+model evaluation.
+
+\subsection{Upper Matra Dataset}
+
+A second, specialized dataset was created for the 3-class upper matra
+classification model. Standard datasets do not provide these diacritics in
+isolation, so they were extracted manually.
+
+\textbf{Matra Extraction:} The `ar' (\dn{रेफ}), `ae' (\dn{े}), and `ai' (\dn{ै})
+matras were segmented and extracted from full-character vowel images in the
+MHCD dataset~\cite{ref12}. An example extraction of matra \dn{ै} is shown in
+Fig.~\ref{fig:matratransform} (right), alongside the character preprocessing pipeline (left).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/transform.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/matra_transform.png}
+\Description{Preprocessing pipelines: character binarization to 32x32 (left) and matra extraction to 64x64 (right).}
+\caption{Preprocessing and normalization: (left) Base character original and binary $32\times32$ image; (right) Upper matra original $128\times128$ and extracted $64\times64$ image.}
+\label{fig:preprocessing_transforms}
+\label{fig:chartransform}
+\label{fig:matratransform}
+\end{figure}
+
+These matra images were processed to $64\times64$ pixel resolution to preserve
+their details. Noisy or poorly segmented images were removed manually, and the clean
+samples were augmented.
+
+The final Upper Matra Dataset consists of 2,999 samples across three classes,
+split into 2,099 training, 449 validation, and 451 test images.
+
+\subsection{Barakhadi Vowels Dataset}
+
+In addition to the Base Character and Upper Matra sets, an evaluation dataset
+comprising 866 test samples across five vowel classes was curated from
+handwritten Barakhadi samples. This test split enables targeted evaluation of
+the recognition pipeline on complex vowel-modified composite characters under
+natural handwriting variations.
+
+
+\section{Experimental Results and Analysis}
+\label{sec:results}
+
+The performance of the proposed segmentation-based handwritten Devanagari OCR
+system was evaluated across all three evaluation splits---Base Character,
+Upper Matra, and Barakhadi Vowels---as detailed in Table~\ref{tab:results}.
+Both CNN models were trained for 20 epochs using the Adam optimizer with
+categorical cross-entropy loss and learning rate decay on plateau. As observed 
+in Fig.~\ref{fig:training_curves} (left: Character CNN, right: Matra CNN), validation loss 
+asymptotically stabilized by epoch 17--18, confirming that 20 epochs provided 
+optimal convergence without risk of empirical overfitting or unnecessary computational cost.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/main_chart.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/matra_chart.png}
+\Description{Training and validation accuracy and loss curves for Character CNN (left) and Matra CNN (right) over 20 epochs.}
+\caption{Training and validation accuracy and loss curves over 20 epochs: (left) Character CNN and (right) Matra CNN.}
+\label{fig:training_curves}
+\label{fig:mainchart}
+\label{fig:matrachart}
+\end{figure}
+
+\subsection{Dataset Evaluation}
+
+This subsection presents the quantitative performance evaluation across the
+three evaluation splits.
+
+\begin{table}[t]
+\caption{Evaluation Metrics across Base Character, Upper Matra, and Barakhadi Vowels Test Splits.}
+\label{tab:results}
+\centering
+\begin{tabular}{lccc}
+\hline
+\textbf{Metric} & \textbf{Base Character} & \textbf{Upper Matra} & \textbf{Barakhadi Vowels} \\
+\hline
+Classes          & 42     & 3      & 5      \\
+Test Samples     & 8,266  & 451    & 866    \\
+Overall Accuracy & 0.9857 & 0.9823 & 0.9711 \\
+Macro Precision  & 0.99   & 0.98   & 0.97   \\
+Macro Recall     & 0.99   & 0.98   & 0.97   \\
+Macro F1-score   & 0.99   & 0.98   & 0.97   \\
+\hline
+\end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:results}, the Character CNN achieved an overall
+accuracy of 98.57\% with a macro F1-score of 0.99 on the Base Character test split
+(8,266 test samples across 42 classes). The Upper Matra model attained 98.23\%
+accuracy and a macro F1-score of 0.98 on 451 test samples across 3 classes. On the
+Barakhadi Vowels evaluation split, the system achieved 97.11\% accuracy with a macro
+F1-score of 0.97 over 866 test samples across 5 vowel classes. Confusion matrices
+for the Upper Matra and Barakhadi classifications are illustrated in
+Fig.~\ref{fig:confusion}. Furthermore, when evaluated on the standard 46-class
+DHCD benchmark, our Character CNN achieved an accuracy of 98.80\%, surpassing
+the 98.47\% benchmark reported by Acharya et al.~\cite{ref10}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=4.7cm]{figures/matra_confusion_matrix.png}\hfill
+\includegraphics[height=4.7cm]{figures/barakhadi_confusion_matrix.png}
+\Description{Confusion matrices for Upper Matra classification (left) and
+  Barakhadi character classification (right).}
+\caption{Confusion matrices for (left) Upper Matra classification and (right)
+  Barakhadi classification.}
+\label{fig:confusion}
+\end{figure}
+
+
+\section{Conclusion}
+
+In this paper, we present a segmentation-based method tailored for Devanagari
+scripts, which are structurally distinct from Latin scripts. The approach segments
+sentences into words, and words into matras and characters, using the shirorekha
+as the divider. Unlike modern end-to-end OCR architectures---which learn the
+entire recognition process in a single model---our approach explicitly decomposes
+the pipeline into interpretable stages: preprocessing, word segmentation, adaptive
+shirorekha removal, and separate CNN-based character and upper-zone recognition
+modules. Our system produced promising results, where the character CNN model
+reached 98.57\% on the base character test set (and 97.11\% on Barakhadi vowels),
+while the matra CNN model achieved an accuracy of 98.23\%. This
+demonstrates that modular, segmentation-driven recognition is effective at
+increasing accuracy and robustness with respect to handwriting variation. The
+method is extendable to longer handwritten sentences and into other Indic scripts
+with trivial modification.
+
+%
+\begin{credits}
+\subsubsection{\ackname}
+The authors would like to thank the Department of Artificial Intelligence,
+SV National Institute of Technology, Surat, for providing the resources and
+support necessary to conduct this research.
+
+\subsubsection{\discintname}
+The authors have no competing interests to declare that are relevant to the
+content of this article.
+\end{credits}
+
+%
+% ---- Bibliography ----
+%
+% BibTeX users should specify bibliography style 'splncs04'.
+%
+% \bibliographystyle{splncs04}
+% \bibliography{mybibliography}
+%
+\begin{thebibliography}{12}
+
+\bibitem{ref1}
+Guha, R., Das, N., Kundu, M., Nasipuri, M., Santosh, K.C.: DevNet: An efficient
+CNN architecture for handwritten Devanagari character recognition.
+\textit{International Journal of Pattern Recognition and Artificial Intelligence}
+(2020). \doi{10.1142/S0218001420520096}
+
+\bibitem{ref2}
+Devanagari handwritten character recognition using convolutional neural networks.
+In: 2020 International Conference on Electrical, Communication, and Computer
+Engineering (ICECCE) (2020). \doi{10.1109/ICECCE49384.2020.9179193}
+
+\bibitem{ref3}
+Moudgil, A., Singh, P.K., Gautam, R., Rani, S., Shah, M.A.: Handwritten
+Devanagari manuscript characters recognition using CapsNet. \textit{International
+Journal of Cognitive Computing in Engineering} \textbf{4}, 47--54 (2023).
+\doi{10.1016/j.ijcce.2023.02.001}
+
+\bibitem{ref4}
+Bhandare, M.S., Kakade, A.S.: Handwritten (Marathi) compound character
+recognition. In: 2015 International Conference on Innovations in Information,
+Embedded and Communication Systems (ICIIECS), pp.~1--4 (2015).
+\doi{10.1109/ICIIECS.2015.7193125}
+
+\bibitem{ref5}
+Babu, S., Jangid, M.: Touching character segmentation of Devanagari script. In:
+Proceedings of the 7th International Conference on Computing Communication and
+Networking Technologies, Article~26, pp.~1--5. Association for Computing
+Machinery (2016). \doi{10.1145/2967878.2967908}
+
+\bibitem{ref6}
+Arora, S., Malik, L., Goyal, S., Bhattacharjee, D., Nasipuri, M., Krejcar, O.:
+Devanagari character recognition: A comprehensive literature review.
+\textit{IEEE Access} \textbf{13}, 1249--1284 (2025).
+\doi{10.1109/ACCESS.2024.3520248}
+
+\bibitem{ref7}
+More, V., Kharat, M., Gumaste, S.: Segmentation of Devanagari handwritten text
+using thresholding approach (2023)
+
+\bibitem{ref8}
+More, V., Kharat, M.: Segmentation of lines and words of handwritten Devanagari
+text using connected components with statistics method.
+\textit{Journal of Scientific Research} \textbf{66}, 179--188 (2022).
+\doi{10.37398/JSR.2022.660224}
+
+\bibitem{ref9}
+Acharya, S., Gyawali, P.: Devanagari handwritten character dataset. UCI Machine
+Learning Repository (2015). \doi{10.24432/C5XS53}
+
+\bibitem{ref10}
+Acharya, S., Pant, A.K., Gyawali, P.K.: Deep learning based large scale
+handwritten Devanagari character recognition. In: 2015 9th International
+Conference on Software, Knowledge, Information Management and Applications
+(SKIMA), pp.~1--6 (2015). \doi{10.1109/SKIMA.2015.7400041}
+
+\bibitem{ref11}
+LeCun, Y., Cortes, C., Burges, C.J.: MNIST handwritten digit database.
+ATT Labs (2010). \url{http://yann.lecun.com/exdb/mnist}
+
+\bibitem{ref12}
+Khandakhani, S.W., Dash, S., Padhy, S., Panda, R.: MHCD\_GIETV1: Marathi
+handwritten character dataset. Mendeley Data, V1 (2024).
+\doi{10.17632/bxswfmx28z.1}
+
+\end{thebibliography}
+\end{document}

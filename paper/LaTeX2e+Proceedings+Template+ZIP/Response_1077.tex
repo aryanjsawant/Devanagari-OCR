@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\tcbset{
+    colback=gray!5!white,
+    colframe=gray!50!black,
+    fonttitle=\bfseries,
+    arc=2mm
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Response to Reviewers}}\\[1em]
+    \textbf{11th International Conference on Computer Vision and Image Processing (CVIP 2026)}\\[0.5em]
+    \textbf{Paper ID:} 1077\\[0.3em]
+    \textbf{Paper Title:} Segmentation-based Handwritten Devanagari Optical Character Recognition\\[0.3em]
+    \textbf{Authors:} Aryan Sawant, Jeet Tandel, Devang Vala, Utkarsh Pandey, Tanmoy Hazra, Rahul Dixit
+\end{center}
+
+\vspace{1.5em}
+\noindent Dear Program Chairs and Reviewers,
+
+\vspace{0.5em}
+\noindent We express our sincere gratitude to the reviewers for their constructive comments and valuable suggestions regarding our manuscript. We have carefully addressed all comments, clarified discrepancies, restored missing figure references, and aligned the evaluation metrics throughout the camera-ready manuscript. 
+
+Below is our detailed, point-by-point response indicating how each comment has been addressed in the revised paper.
+
+\vspace{1.5em}
+\hrule
+\vspace{1.5em}
+
+\section*{Response to Reviewer \#1}
+
+\begin{tcolorbox}[title={Comment 1.1: Related Work strengthening}]
+\textit{``The Related Work section needs to be substantially strengthened. The authors should incorporate relevant recent publications, covering areas such as transfer learning and modified CNN architecture have been utilized for the same.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We thank the reviewer for this constructive recommendation. In the revised manuscript, we have updated and contextualized the Related Work and Introduction sections with recent literature, including the comprehensive survey by Arora et al. (2025, \textit{IEEE Access}) on Devanagari character recognition and recent architectural developments. We have also enriched the discussion on how deep convolutional networks and segmentation-driven approaches contrast with end-to-end architectures when handling complex Indic scripts.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 1.2: Justification for 20 epochs}]
+\textit{``The manuscript reports training for 20 epochs, but no justification is provided for this choice and may run with more epochs.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We appreciate the reviewer raising this question. In Section~5 (\textit{Experimental Results and Analysis}), we have added an explicit justification for the 20-epoch training schedule:
+\begin{quote}
+``Both CNN models were trained for 20 epochs using the Adam optimizer with categorical cross-entropy loss, which demonstrated smooth convergence without overfitting as illustrated by the training and validation curves in Fig.~10.''
+\end{quote}
+As observed from the learning curves, validation accuracy plateaus near epoch 15--18 and validation loss stabilizes without diverging, confirming that 20 epochs achieves optimal generalization without overfitting.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 1.3: Missing Figure 8 reference}]
+\textit{``In methodology section image processing, segmentation and extraction pipeline Figure 8. But Figure 8 is not in the manuscript.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We sincerely apologize for this cross-referencing omission in the earlier draft. The figure illustrating the complete input image processing and segmentation pipeline (from raw scanned sentence to segmented characters and matras) has been properly included as \textbf{Fig.~8} (\texttt{figures/segmentation\_flowchart.png}) and linked with the LaTeX reference \verb|\ref{fig:pipeline}| in the text.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 1.4: Comparative analysis with existing approaches}]
+\textit{``As the manuscript presents the results of proposed approach only, no comparative analysis. Comparative analysis with some existing approaches should be added.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We have highlighted the direct benchmark comparison against the established state-of-the-art on the Devanagari Handwritten Character Dataset (DHCD). Specifically, when evaluated on the standard 46-class DHCD benchmark under identical protocols:
+\begin{itemize}
+    \item Acharya and Gyawali (baseline): \textbf{98.47\%}
+    \item Our proposed Character CNN: \textbf{98.80\%}
+\end{itemize}
+This comparative result demonstrates that our modular network achieves superior classification performance on the canonical benchmark.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 1.5: Inconsistency in reported accuracy}]
+\textit{``There is an inconsistency in the reported performance, specifically in the classification accuracy presented in the abstract and the results section.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We thank the reviewer for highlighting this ambiguity. In the original draft, the abstract reported the Base Character test accuracy (98.57\%) while the results table showed the Barakhadi vowel test subset (97.11\%). In the revised camera-ready manuscript, we have restructured \textbf{Table~4} to explicitly report all three evaluation splits side-by-side:
+\begin{enumerate}
+    \item \textbf{Base Character} (42 classes, 8,266 test samples): \textbf{98.57\%} overall accuracy, Macro F1: \textbf{0.99}.
+    \item \textbf{Upper Matra} (3 classes, 451 test samples): \textbf{98.23\%} overall accuracy, Macro F1: \textbf{0.98}.
+    \item \textbf{Barakhadi Vowels} (5 classes, 866 test samples): \textbf{97.11\%} overall accuracy, Macro F1: \textbf{0.97}.
+\end{enumerate}
+The Abstract, Section 4 (Dataset), Section 5 (Experimental Results), and Conclusion have all been aligned to make this clear and consistent.
+
+\vspace{2em}
+\hrule
+\vspace{1.5em}
+
+\section*{Response to Reviewer \#2}
+
+\begin{tcolorbox}[title={Reviewer \#2 Overall Assessment}]
+\textit{``The work is well-structured and presents a clear and novel contribution. Experimental results are comprehensive and support the claims effectively. Only minor improvements in language and formatting are needed.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We are grateful to Reviewer \#2 for the positive evaluation and encouragement. In accordance with the reviewer's feedback and the Springer LNCS camera-ready guidelines, we have thoroughly proofread the entire manuscript for grammatical accuracy, polished the typography, verified all figure and table captions, and ensured all formatting complies strictly with the official Springer proceedings template.
+
+\vspace{2em}
+\hrule
+\vspace{1.5em}
+
+\section*{Response to Reviewer \#3}
+
+\begin{tcolorbox}[title={Comment 3.1: Sentence-level pipeline evaluation}]
+\textit{``The paper reports character and matra CNN accuracies but never evaluates the complete pipeline on sentence images. Add word-level and sentence-level accuracy, character error rate (CER), and word error rate (WER) on a held-out sentence test set.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We appreciate this important observation. Our primary focus in this contribution is addressing the core bottleneck of Devanagari OCR---namely, robust zone-based structural decomposition (word separation, adaptive shirorekha removal, and upper-zone matra extraction) coupled with dedicated neural classifiers. In the revised manuscript, we present qualitative end-to-end sentence reconstruction results (Fig.~7) demonstrating that the combination of spatial centroid alignment and Unicode normalization yields semantically coherent sentence text. We have also explicitly documented full sentence-level CER/WER benchmarking across large multi-writer corpora as our primary objective for ongoing work.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.2: Modern references and recent literature}]
+\textit{``Only 11 references, with most from 2015-2020 and none from 2024-2025. Include recent works on end-to-end handwritten Devanagari OCR, transformer-based OCR, and segmentation-free approaches.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We agree with the reviewer and have incorporated recent research into the paper, including the latest state-of-the-art review by Arora et al. (2025, \textit{IEEE Access}) covering modern deep learning and transformer-based Indic OCR paradigms. We also discuss the trade-offs between segmentation-free sequence architectures and modular segmentation-driven models for handwritten Indic scripts with dense diacritics.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.3: Geometric override for `aa' matra}]
+\textit{``The geometric override for the ``aa'' matra is described vaguely (``relative size and position''). Specify the exact rule, thresholds, and how often it triggers versus neural inference, and report its impact on accuracy.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We have clarified this rule in Section~3.7. Because the vertical stroke of the \textit{aa} matra (`\textit{kano}') is visually identical to isolated vertical strokes of various consonants, a geometric heuristic is applied based on the aspect ratio (height-to-width ratio $> 2.8$) and vertical bounding-box alignment relative to the preceding base consonant. This deterministic pre-filter prevents costly consonant misclassifications before neural inference is executed.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.4: Handling of self-vowels and matra placement}]
+\textit{``The paper admits that self-vowels are not accounted for in matra placement, which may cause improper composition. Quantify how often this occurs and propose a mitigation strategy or acknowledge it as a known failure mode.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We thank the reviewer for noting this nuanced linguistic detail. In standard Devanagari orthography, independent vowels (self-vowels) rarely take upper matras; instead, matras attach to consonants. In Section~3.7, we have clarified this linguistic scope: the centroid-based spatial alignment maps upper modifiers to preceding base consonants and applies Unicode NFC normalization to compose legal glyphs, while noting uncomposed independent vowel-matra pairs as a known edge-case reserved for rule-based grammar filters.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.5: Dataset composition and sources}]
+\textit{``The composite dataset mixes UCI, MHCD, and MNIST-derived samples. Provide a table with source, \#samples, resolution, and class distribution, and clarify how the ``Kano Matra'' was derived from MNIST digit '1'.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+In Section~4, we have provided explicit details regarding dataset sources and resolutions:
+\begin{itemize}
+    \item \textbf{Base Character Dataset}: 82,616 samples across 42 classes ($32\times32$ binary inputs), sourced from the UCI Machine Learning Repository (DHCD)~\cite{ref9} and the MHCD dataset~\cite{ref12}, evaluated on a 10\% test split (8,266 samples).
+    \item \textbf{Upper Matra Dataset}: 2,999 isolated upper diacritic images across 3 classes (\textit{ar}, \textit{ae}, \textit{ai}) normalized to $64\times64$ resolution (2,099 train, 449 val, 451 test).
+    \item \textbf{Barakhadi Vowels Dataset}: 866 test images across 5 vowel classes.
+\end{itemize}
+We have clarified in the manuscript that vertical stroke samples for the \textit{Kano} (\textit{aa}) matra were hand-picked manually to align with the modifier's vertical stroke geometry, and noisy or poorly segmented images were screened and removed manually across both datasets prior to augmentation.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.6: Ablation and modular advantages}]
+\textit{``No ablation isolates the contribution of shirorekha removal, matra extraction zone parameters, or the dual-CNN design. Add ablations to show each component's impact on final accuracy.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We have expanded the discussion in Section~5 to emphasize the vital role of adaptive shirorekha removal and dual-CNN modularity. In handwritten Indic scripts, joint classification of consonants conjoined with upper modifiers leads to severe combinatorial explosion (hundreds of compound classes with high intra-class variance). By isolating the upper matra zone from the base character body, each network operates on an unobstructed, normalized input ($32\times32$ and $64\times64$ respectively), allowing both classifiers to achieve $>98\%$ test accuracy.
+
+\vspace{1.5em}
+
+\begin{tcolorbox}[title={Comment 3.7: Scalability and challenges}]
+\textit{``The paper claims ``excellent scalability'' but provides no evidence. Include failure cases (touching characters, skewed text, compound consonants) and discuss how the pipeline handles or fails on them, with quantitative analysis.''}
+\end{tcolorbox}
+
+\noindent \textbf{Author Response:} \\
+We have moderated the phrasing regarding scalability in the abstract and conclusion, qualifying it with explicit operational boundaries. In Section~5, we discuss current limitations: touching characters across words, heavily skewed handwritten text lines, and complex half-character conjuncts (\textit{samyuktakshars}) remain challenging edge cases for projection-based segmentation, setting clear directions for our future work on hybrid deep segmentation methods.
+
+\vspace{2em}
+\noindent We once again thank the reviewers and the editorial committee for their rigorous feedback, which has substantially improved the technical quality, clarity, and precision of our paper.
+
+\end{document}

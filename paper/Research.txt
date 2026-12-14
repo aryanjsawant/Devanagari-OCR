@@ -1,0 +1,27 @@
+Devanagari Handwritten Character Recognition using Convolutional Neural Networks, shirorekha removal technique mentioned, https://sci-hub.se/https://doi.org/10.1109/ICECCE49384.2020.9179193
+
+Chronological Evolution: Development and Identification of a Marathi Handwritten Character Dataset Using Deep Learning, simple cnn, https://nano-ntp.com/index.php/nano/article/view/1530/1267
+
+Segmentation of Lines and Words of Handwritten Devanagari Text using Connected Components with Statistics Method , Connected Component Analysis, https://www.bhu.ac.in/research_pub/jsr/Volumes/JSR_66_02_2022/24.pdf	
+
+Segmentation Of Devanagari Handwritten Text Using Thresholding Approach, segmentation technique using threshold approach, https://www.ijstr.org/final-print/mar2020/Segmentation-Of-Devanagari-Handwritten-Text-Using-Thresholding-Approach.pdf
+
+Handwritten (Marathi) Compound Character Recognition, compound, ocr compound characters , https://sci-hub.se/10.1109/ICIIECS.2015.7193125
+
+Handwritten devanagari manuscript characters recognition using capsnet, does character segmentation from manuscripts using Vott then runs capsnet, https://www.sciencedirect.compound/science/article/pii/S2666307423000049
+
+DevNet: an efficient CNN architecture for handwritten Devanagari character recognition, again another cnn model, https://sci-hub.se/https://doi.org/10.1142/S0218001420520096
+
+Automatic Hindi OCR Error Correction Using MLM-BERT, corrected tesseract ocr using post processing nlp correction,https://www.researchgate.net/profile/Swapnil-Fadte/publication/380112485_Automatic_Hindi_OCR_Error_Correction_Using_MLM-BERT/links/6630854635243041535435de/Automatic-Hindi-OCR-Error-Correction-Using-MLM-BERT.pdf
+
+https://www.sciencedirect.com/science/article/pii/S2772528621000169, same to same paper just with dictionary look up
+
+overview of Devanagari languages:
+https://ieeexplore.ieee.org/document/10807209?denied=3
+
+Devanagari Handwritten Character Recognition using Convolutional Neural Networks Yash Gurav
+
+1. full sentence level recognition
+2. 4 matras (64x64) + 5 barakhadi (32x32) processed dataset in binary 
+3. shirorekha removal + segmentation pipeline with proof
+4. NLP if possible (bigram model + dictionary lookup)

@@ -1,0 +1,22 @@
+# Python Virtual Environments (2+ GB total; contains ~945 MB TensorFlow DLLs)
+venv/
+env/
+.env
+IIIT-HW-Hindi_v1/venv/
+
+# Raw, Processed & Archived Image Datasets (too large / too many files for Git)
+datasets/
+IIIT-HW-Hindi_v1/HindiSeg/
+
+# Python & Jupyter Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.tmp
+*.bak
+
+# IDE & OS Files
+.vscode/
+.DS_Store
+Thumbs.db

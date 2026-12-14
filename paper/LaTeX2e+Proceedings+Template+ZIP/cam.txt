@@ -1,0 +1,312 @@
+Here’s the CVIP 2026 Camera-Ready Submissions webpage reformatted into a clean, readable guide. I’ve preserved the original requirements, deadlines, file-naming conventions, and submission steps while organizing them into sections and checklists.
+
+# CVIP 2026 — Camera-Ready Submission Guidelines
+
+## 11th International Conference on Computer Vision and Image Processing (CVIP 2026)
+
+Conference dates
+
+9–12 December 2026
+
+Venue
+
+National Institute of Technology Calicut, Kerala, India
+
+Camera-ready deadline
+
+20 October 2026
+
+Round 1 deadline was extended to 20 October 2026. Round 2 deadline is also 20 October 2026.
+
+Contact
+
+cvip_2026\@nitc.ac.in
+
+The proceedings will be published in Springer’s Lecture Notes in Computer Science (LNCS) or Communications in Computer and Information Science (CCIS) series.
+
+All camera-ready submissions must be completed through the CVIP 2026 Microsoft CMT Author Console by the applicable deadline.
+
+## 1. Revision of the accepted manuscript
+
+Before preparing the final version, authors must address all reviewer and meta-reviewer comments.
+
+- Address all reviewer comments adequately.
+- Remove highlighting, tracked changes, annotations, and comments.
+- Make the manuscript non-anonymous and include complete author and affiliation details.
+- Verify author names, affiliations, email addresses, and author order.
+- Clearly identify one corresponding author.
+- Include ORCID identifiers wherever available.
+- Keep the paper title and scope consistent with the accepted submission.
+- Obtain prior written approval from the CVIP 2026 Program Chairs before adding, removing, or reordering any author.
+- Verify numbering and cross-references for figures, tables, equations, citations, and references.
+- Proofread the manuscript for language, grammar, spelling, and formatting errors.
+
+### Similarity and publication ethics
+
+Maximum overall similarity
+
+## Below 20%
+
+Maximum single-source similarity
+
+## Below 15%
+
+The overall threshold excludes the bibliography/references. The webpage states that papers exceeding either threshold will not be included in the proceedings.
+
+- Check similarity using standard plagiarism-checking software, such as Turnitin.
+- Verify all AI-assisted content carefully. Substantive AI-generated content, fabricated or unverifiable references, false information, plagiarism, manipulated results, and other improper uses of AI may violate publication ethics and result in exclusion from the proceedings.
+- Ensure the author information entered in CMT exactly matches the camera-ready manuscript.
+
+## 2. Manuscript formatting requirements
+
+Use the official Springer Computer Science Proceedings template applicable to LNCS/CCIS publications.
+
+| Requirement                              | Specification                                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| Maximum length                           | 21 pages, including figures, tables, equations, references, acknowledgments, etc.  |
+| Standard page limit before extra charges | 15 pages                                                                           |
+| Extra-page charge                        | INR 2,600 or USD 40 per page beyond 15 pages                                       |
+| Submission format                        | PDF                                                                                |
+| Maximum PDF size                         | 10 MB                                                                              |
+| Fonts                                    | All fonts embedded; scalable fonts only                                            |
+| PDF security                             | No password protection or document restrictions                                    |
+| Images                                   | No transparent pixels or unsupported alpha channels                                |
+| Diagrams and plots                       | Vector graphics preferred for line drawings, diagrams, and plots                   |
+| Figure/table quality                     | Clearly legible in print                                                           |
+| Colour figures                           | Must remain understandable in grayscale                                            |
+| Headers and footers                      | No page numbers, conference-specific headers, or manually inserted footers         |
+| Template                                 | Do not modify Springer margins, fonts, heading styles, spacing, or reference style |
+| Acknowledgments                          | Include applicable acknowledgments and funding information                         |
+
+Important: Papers exceeding 21 pages will not be considered.
+
+## 3. Files to be prepared
+
+Let `XXX` represent your three-digit CMT paper ID. Pad IDs with leading zeros when necessary.
+
+| Actual paper ID | Required filename |
+| --------------- | ----------------- |
+| 7               | `007.pdf`         |
+| 48              | `048.pdf`         |
+| 326             | `326.pdf`         |
+
+Prepare the following files.
+
+### A. Final camera-ready paper
+
+- Filename: `XXX.pdf`
+- Format: PDF
+- Generate it directly from the final source manuscript.
+- Carefully verify the PDF before submission.
+
+### B. Editable source files
+
+- Filename: `XXX.zip`
+- Compress the complete editable source package into a single ZIP file.
+
+### If your paper uses LaTeX
+
+Include all of the following:
+
+- Main `.tex` file
+- All supporting `.tex` files
+- Bibliography `.bib` and/or compiled `.bbl` files
+- All figure and image files
+- Required style or class files
+- Supplementary files needed for successful compilation
+- A PDF copy generated from the submitted source
+
+The LaTeX source must compile successfully without missing-file or missing-package errors.
+
+### If your paper uses Microsoft Word
+
+- Final editable `.docx` file
+- Original figure files, where available
+- Supplementary material required for production
+
+Do not submit macro-enabled `.docm` files.
+
+Springer requires the final PDF together with the editable manuscript source files and associated figures, bibliography files, and supporting files.
+
+### C. Springer Nature Copyright Form
+
+The corresponding author must complete and sign the copyright form on behalf of all authors.
+
+The form is available for download in Word and PDF formats on the conference webpage.
+
+First page:
+
+- Proposed title of the contribution
+- Full names of all authors
+- Corresponding author's name
+
+Last page:
+
+- Signature
+- Date
+- Address
+- Email address
+- Name
+- Other requested details
+
+Before submitting, verify that:
+
+- The paper title exactly matches the final manuscript.
+- All author names are accurate and complete.
+- The corresponding author has signed the form.
+- Permission has been obtained from all co-authors.
+- No pre-filled information has been changed.
+- The completed form is clear and readable.
+
+Required filename: `Copyright_XXX.pdf`
+
+Example: `Copyright_048.pdf`
+
+### D. Response to Reviewers
+
+Authors are strongly encouraged to prepare a concise, point-by-point response explaining how reviewer comments have been addressed.
+
+Required filename: `Response_XXX.pdf`
+
+The document should contain:
+
+- Paper ID and paper title
+- Reviewer comment or suggestion
+- Author response
+
+## 4. Camera-ready submission through CMT
+
+Complete the following steps in the CVIP 2026 Microsoft CMT portal.
+
+### Submission progress
+
+0 of 13 completed
+
+Log in to the CVIP 2026 CMT portal using the account associated with the original submission.
+
+Open the Author Console.
+
+Locate your accepted paper.
+
+Select “Create Camera-Ready Submission” or “Edit Camera-Ready Submission”.
+
+Verify the title, abstract, author names, affiliations, email addresses, and author order.
+
+Upload the final camera-ready PDF.
+
+Upload the complete editable source ZIP file.
+
+Upload the signed Copyright Form.
+
+Upload the Response to Reviewers PDF, where applicable.
+
+Enter or verify the corresponding-author information.
+
+Complete all required camera-ready submission fields.
+
+Click Save or Submit.
+
+Reopen the submission and verify that every file uploaded successfully.
+
+Reset checklistCopy checklist
+
+Important submission notes
+
+- Do not assume submission is complete simply because you selected a file.
+- Confirm that the uploaded filenames are visible in the CMT Author Console.
+- Revised files may be uploaded before the deadline using Edit Camera-Ready Submission.
+- The most recently saved version at the deadline will be treated as the final submission.
+
+## 5. Final submission checklist
+
+Use this consolidated checklist before submitting your paper.
+
+## Pre-submission verification
+
+### 0/24
+
+### 1. Manuscript
+
+Reviewer comments have been addressed.
+
+Official Springer LNCS/CCIS template used without modification.
+
+Author names, order, affiliations, and email addresses are correct.
+
+Corresponding author is clearly identified.
+
+Abstract and keywords are included.
+
+Figures and tables are legible and correctly referenced.
+
+References are complete and consistently formatted.
+
+Acknowledgments and funding details are correct.
+
+No tracked changes, comments, highlighting, or anonymous placeholders remain.
+
+### 2. PDF
+
+Filename follows the required convention: XXX.pdf.
+
+File size does not exceed 10 MB.
+
+All fonts are embedded.
+
+PDF opens correctly on another computer.
+
+No password or security restriction is applied.
+
+Images contain no unsupported transparency.
+
+No page numbers or manually added headers and footers are present.
+
+### 3. Source package
+
+Editable source ZIP is prepared and uploaded.
+
+All figures, bibliography files, and supporting files are included.
+
+LaTeX source compiles without errors, if applicable.
+
+Microsoft Word source is provided as .docx, not .docm, if applicable.
+
+### 4. Publication documentation
+
+Copyright Form is complete and signed.
+
+Paper title and author information on the form match the manuscript.
+
+Response to Reviewers is prepared and uploaded, where applicable.
+
+CMT metadata exactly matches the final manuscript.
+
+Clear checklistCopy checklist
+
+## 6. Author registration
+
+At least one author of each accepted manuscript must register for the conference.
+
+Refer to the conference's Registration page for registration fees, payment procedures, and deadlines.
+
+## 7. Contact information
+
+For camera-ready submission queries:
+
+- Committee: CVIP 2026 Organizing Committee
+- Email: cvip_2026\@nitc.ac.in
+
+Include your paper ID and paper title in all correspondence.
+
+## Quick reference: files you need
+
+| File              | Required name       | Purpose                                   |
+| ----------------- | ------------------- | ----------------------------------------- |
+| Final paper       | `XXX.pdf`           | Camera-ready manuscript                   |
+| Source package    | `XXX.zip`           | Editable manuscript and supporting files  |
+| Copyright form    | `Copyright_XXX.pdf` | Signed Springer Nature copyright form     |
+| Reviewer response | `Response_XXX.pdf`  | Point-by-point response, where applicable |
+
+Official deadline: 20 October 2026.
+
+The original webpage also contains links to the Springer template, copyright form downloads, CMT portal, registration page, and conference archive. Those links were not included in the extracted text, so they have not been reconstructed here.

@@ -1,0 +1,68 @@
+Paper ID
+1077
+Paper Title
+Segmentation-based Handwritten Devanagari Optical Character Recognition
+Track Name
+CVIP2026-Phase-II
+Reviewer #1
+Questions
+2. How would you rate the novelty and originality of the work?
+Poor
+3. Are the concepts clearly presented, and are the key contributions highlighted effectively?
+Yes
+4. Does the paper provide an adequate and relevant literature review with proper citations?
+Poor
+6. Are the results properly validated, and is the work useful and relevant to practicing engineers or researchers?
+Poor
+7. Please provide constructive and detailed feedback to help the authors improve their work. Comments should address strengths, weaknesses, and specific suggestions for improvement.
+Paper title : Segmentation-based Handwritten Devanagari Optical Character Recognition
+
+The manuscript presents a segmentation-based OCR framework for handwritten Devanagari sentences using CNN models for base characters and upper-zone matras. The topic is relevant, and the manuscript includes a processing pipeline with preprocessing, word segmentation, and matra/character extraction.
+The manuscript is well written, but some observations are as follows:
+1. The Related Work section needs to be substantially strengthened. The authors should incorporate relevant recent publications, covering areas such as transfer learning and modified CNN architecture have been utilized for the same.
+2. The manuscript reports training for 20 epochs, but no justification is provided for this choice and may run with more epochs.
+3. In methodology section image processing, segmentation and extraction pipeline Figure 8. But Figure 8 is not in the manuscript.
+4. As the manuscript presents the results of proposed approach only, no comparative analysis. Comparative analysis with some existing approaches should be added.
+5. There is an inconsistency in the reported performance, specifically in the classification accuracy presented in the abstract and the results section.
+9. Please provide your overall recommendation for the paper.
+Weak accept (Borderline)
+Reviewer #2
+Questions
+2. How would you rate the novelty and originality of the work?
+Good
+3. Are the concepts clearly presented, and are the key contributions highlighted effectively?
+Yes
+4. Does the paper provide an adequate and relevant literature review with proper citations?
+Good
+6. Are the results properly validated, and is the work useful and relevant to practicing engineers or researchers?
+Good
+7. Please provide constructive and detailed feedback to help the authors improve their work. Comments should address strengths, weaknesses, and specific suggestions for improvement.
+The work is well-structured and presents a clear and novel contribution.
+Experimental results are comprehensive and support the claims effectively.
+Only minor improvements in language and formatting are needed.
+9. Please provide your overall recommendation for the paper.
+Accept
+Reviewer #3
+Questions
+2. How would you rate the novelty and originality of the work?
+Satisfactory
+3. Are the concepts clearly presented, and are the key contributions highlighted effectively?
+Yes
+4. Does the paper provide an adequate and relevant literature review with proper citations?
+Poor
+6. Are the results properly validated, and is the work useful and relevant to practicing engineers or researchers?
+Satisfactory
+7. Please provide constructive and detailed feedback to help the authors improve their work. Comments should address strengths, weaknesses, and specific suggestions for improvement.
+1. The paper reports character and matra CNN accuracies but never evaluates the complete pipeline on sentence images. Add word-level and sentence-level accuracy, character error rate (CER), and word error rate (WER) on a held-out sentence test set.
+2. Only 11 references, with most from 2015-2020 and none from 2024-2025. Include recent works on end-to-end handwritten Devanagari OCR, transformer-based OCR, and segmentation-free approaches to properly position the contribution.
+3. The geometric override for the "aa" matra is described vaguely ("relative size and position"). Specify the exact rule, thresholds, and how often it triggers versus neural inference, and report its impact on accuracy.
+4. The paper admits that self-vowels are not accounted for in matra placement, which may cause improper composition. Quantify how often this occurs and propose a mitigation strategy or acknowledge it as a known failure mode.
+5. The composite dataset mixes UCI, MHCD, and MNIST-derived samples. Provide a table with source, #samples, resolution, and class distribution, and clarify how the "Kano Matra" was derived from MNIST digit '1'.
+6. No ablation isolates the contribution of shirorekha removal, matra extraction zone parameters (α, δ), or the dual-CNN design. Add ablations to show each component's impact on final accuracy.
+7. The paper claims "excellent scalability" but provides no evidence. Include failure cases (touching characters, skewed text, compound consonants) and discuss how the pipeline handles or fails on them, with quantitative analysis.
+9. Please provide your overall recommendation for the paper.
+Weak accept (Borderline)
+
+
+There are inconsistencies in the paper point them out and confirm with me the ones which contradict each other
+but the ones which are obvious you can change according to the correct one
